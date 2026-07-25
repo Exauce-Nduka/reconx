@@ -1,0 +1,27 @@
+# Exemple complet et commenté de configuration ReconX.
+# Copiez ce fichier en rules.yaml et adaptez-le à votre contexte.
+
+defaults:
+  # Fenêtre de tolérance glissante sur l'horodatage (UC-01) :
+  # deux transactions avec le même Transaction_ID mais des timestamps
+  # décalés de moins de N secondes sont considérées comme la même opération.
+  time_tolerance_seconds: 30
+
+  # Tolérance absolue sur l'écart de montant, en unité de devise (UC-02).
+  amount_tolerance_absolute: 0.50
+
+  # Tolérance relative (en proportion du montant source). Une transaction
+  # est acceptée si l'écart est SOUS le seuil absolu OU sous le seuil relatif.
+  amount_tolerance_relative: 0.001
+
+  # Si true, une devise différente entre source et cible est toujours
+  # une anomalie, même si les montants correspondent.
+  currency_strict: true
+
+# Exemple de surcharge pour une paire spécifique de systèmes.
+# Décommentez et adaptez si vous avez plusieurs paires avec des besoins différents.
+overrides: []
+#  - source: CORE_BANKING
+#    target: TELCO_MOBILE_MONEY
+#    time_tolerance_seconds: 45
+#    amount_tolerance_absolute: 1.00

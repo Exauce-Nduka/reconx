@@ -1,0 +1,12 @@
+version: "3.9"
+
+services:
+  reconx:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ../samples:/app/samples:ro
+      - ../config:/app/config:ro
+      - ./output:/app/output
+    command: ["demo", "--output", "/app/output/report.json", "--format", "json"]

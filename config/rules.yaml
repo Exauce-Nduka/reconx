@@ -1,0 +1,12 @@
+# Configuration des règles de réconciliation ReconX
+# Voir docs/CONFIGURATION.md pour la documentation complète.
+
+defaults:
+  time_tolerance_seconds: 30
+  amount_tolerance_absolute: 0.50
+  amount_tolerance_relative: 0.001   # 0.1%
+  currency_strict: true
+
+# Surcharges optionnelles par paire de systèmes (source -> target).
+# Laisser vide tant qu'un seul couple de systèmes est utilisé (cas MVP).
+overrides: []

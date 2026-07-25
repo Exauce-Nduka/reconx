@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+"""Point d'entrée binaire de ReconX (utilisé si le package n'est pas installé via pip)."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from reconx.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main())
